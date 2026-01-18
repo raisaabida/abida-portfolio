@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Abida Raisa | Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#140f1f;
+  --card:#1f1830;
+  --accent:#cbb8ff;
+  --accent2:#c49a6c;
+  --backend-accent:#6cc49a;
+  --backend-accent2:#4cb58a;
+  --text:#f4f3f8;
+  --muted:#cfcbdc;
+  --active:#c49a6c; 
+}
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+html{scroll-behavior:smooth;}
+body{background:radial-gradient(circle at top,#1b1530,#140f1f 70%);color:var(--text);}
+
+/* NAVBAR */
+nav{position:fixed;top:0;width:100%;background:rgba(20,15,31,.9);backdrop-filter:blur(12px);z-index:1000;}
+.nav{max-width:1100px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;}
+.logo{font-weight:700;color:var(--accent);}
+.nav-links .nav-btn{display:inline-block;padding:8px 18px;margin-left:12px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1b1328;font-weight:500;font-size:1rem;text-decoration:none;transition:0.3s;}
+.nav-links .nav-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(203,184,255,.5);}
+.nav-links .nav-btn.active{background:var(--active);color:#fff;}
+
+/* GLOBAL SECTION SPACING */
+section{padding:70px 20px;}
+.container{max-width:1100px;margin:auto;}
+
+/* HOME */
+#home{padding-top:140px;}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;}
+.hero h1{font-size:2.9rem;}
+.hero span{color:var(--accent);}
+.hero h3{font-size:1.3rem;margin-top:6px;}
+.hero ul{list-style:none;margin:14px 0;}
+.hero li{margin-bottom:6px;color:var(--muted);}
+.hero img{width:260px;border-radius:50%;margin:auto;box-shadow:0 0 35px rgba(203,184,255,.35);animation:float 6s ease-in-out infinite;}
+
+/* BUTTONS */
+.btn{display:inline-block;padding:12px 24px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1b1328;font-weight:600;margin-right:10px;text-decoration:none;text-align:center;}
+.btn-outline{background:transparent;border:1px solid var(--accent);color:var(--accent);}
+
+/* ABOUT */
+.about-card{background:rgba(31,24,48,.75);border-radius:18px;padding:26px;box-shadow:0 10px 35px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:16px;}
+
+/* HEADINGS */
+h2{font-size:2.1rem;margin-bottom:14px;}
+p{font-size:1.05rem;line-height:1.8;color:var(--muted);}
+
+/* SOCIAL BUTTONS */
+.socials{display:flex;justify-content:space-between;margin-top:14px;flex-wrap:wrap;}
+.socials a{flex:1;text-align:center;padding:10px 0;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1b1328;font-weight:600;text-decoration:none;transition:0.3s;}
+.socials a:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(203,184,255,.5);}
+
+/* SKILLS */
+.skills-section{display:flex;flex-direction:column;gap:20px;}
+.skill-category{margin-bottom:12px;}
+.skill-bar{background:rgba(203,184,255,.15);border-radius:12px;overflow:hidden;margin-bottom:10px;}
+.skill-bar-inner{height:24px;width:0%;border-radius:12px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-weight:600;color:#1b1328;transition:1s ease;}
+.skill-bar-inner.frontend{background:linear-gradient(135deg,var(--accent),var(--accent2));}
+.skill-bar-inner.backend{background:linear-gradient(135deg,var(--backend-accent),var(--backend-accent2));}
+
+/* EDUCATION */
+.education-card{background: linear-gradient(135deg, var(--accent), var(--accent2));border-radius:18px;padding:24px;margin-top:24px;box-shadow:0 10px 35px rgba(0,0,0,.45);color: #1b1328;}
+.education-card h3, .education-card p{margin-bottom:8px;color: #1b1328;}
+
+/* PROJECTS */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:20px;}
+.card{background:rgba(31,24,48,.75);border-radius:18px;padding:24px;box-shadow:0 10px 35px rgba(0,0,0,.45);transition:.4s;}
+.card img{width:100%;border-radius:12px;margin-bottom:12px;}
+.card:hover{transform:translateY(-5px);}
+.card .btn-container{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;}
+input,textarea{width:100%;padding:14px;border-radius:12px;border:none;background:#2a2042;color:var(--text);margin-bottom:14px;}
+
+/* FOOTER */
+footer{text-align:center;padding:30px;color:var(--muted);}
+
+/* ANIMATIONS */
+.fade{opacity:0;transform:translateY(25px);transition:1s ease;}
+.fade.show{opacity:1;transform:translateY(0);}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+  .hero,.contact{grid-template-columns:1fr;text-align:center;}
+  .nav-links .nav-btn{margin-left:6px;margin-top:6px;padding:6px 14px;font-size:0.95rem;}
+  .socials{justify-content:space-around;}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="nav">
+    <div class="logo">Abida Raisa</div>
+    <div class="nav-links">
+      <a class="nav-btn active" href="#home">Home</a>
+      <a class="nav-btn" href="#about">About</a>
+      <a class="nav-btn" href="#skills">Tech Stack</a>
+      <a class="nav-btn" href="#projects">Projects</a>
+      <a class="nav-btn" href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section id="home">
+  <div class="container hero">
+    <div>
+      <h1>Hey, I'm <span>Abida Raisa</span> 👋</h1>
+      <h3>Frontend Web Developer</h3>
+      <ul>
+        <li>✨ Turning ideas into elegant interfaces</li>
+        <li>🤝 Open for projects & collaboration</li>
+      </ul>
+      <a class="btn" href="#">Download Resume</a>
+      <a class="btn btn-outline" href="#contact">Say Hello</a>
+    </div>
+    <img src="emoji.png" alt="profile">
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about-card fade">
+    <h2>About Me</h2>
+    <p>
+Hi, I’m Abida Raisa, a passionate frontend developer with a love for creating clean, modern, and user-friendly interfaces. 
+I began my programming journey exploring HTML and CSS in high school, and over time, I expanded into JavaScript and modern frameworks like React. 
+I enjoy turning complex ideas into intuitive digital experiences, focusing on responsive designs and smooth, elegant UI interactions. 
+Beyond coding, I love sketching UI concepts, painting, and occasionally trying out new recipes in the kitchen—it helps me stay creative and energized. 
+I’m curious, detail-oriented, and always excited to collaborate with others, bringing both technical expertise and a touch of personality to every project I work on.
+</p>
+
+    <div class="socials">
+      <a href="https://github.com/raisaabida" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/abida-raisa-4401463a2/" target="_blank">LinkedIn</a>
+      <a href="https://twitter.com/yourusername" target="_blank">Twitter</a>
+      <a href="https://www.facebook.com/share/1FEB3SyabH/" target="_blank">Facebook</a>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="fade">
+  <div class="container">
+    <h2>Tech Stack</h2>
+    <div class="skills-section">
+      <div class="skill-category">
+        <h3>Frontend</h3>
+        <div class="skill-bar"><div class="skill-bar-inner frontend" data-width="95%">HTML</div></div>
+        <div class="skill-bar"><div class="skill-bar-inner frontend" data-width="90%">CSS</div></div>
+        <div class="skill-bar"><div class="skill-bar-inner frontend" data-width="85%">JavaScript</div></div>
+        <div class="skill-bar"><div class="skill-bar-inner frontend" data-width="80%">React</div></div>
+      </div>
+      <div class="skill-category">
+        <h3>Backend</h3>
+        <div class="skill-bar"><div class="skill-bar-inner backend" data-width="75%">Node.js</div></div>
+        <div class="skill-bar"><div class="skill-bar-inner backend" data-width="70%">Express.js</div></div>
+        <div class="skill-bar"><div class="skill-bar-inner backend" data-width="65%">MongoDB</div></div>
+        <div class="skill-bar"><div class="skill-bar-inner backend" data-width="60%">SQL</div></div>
+      </div>
+    </div>
+
+    <h2>Educational Qualification</h2>
+    <div class="education-card">
+      <h3>Bachelor of Science in Computer Science</h3>
+      <p>XYZ University, 2020 - 2024</p>
+      <p>CGPA: 3.85 / 4.0</p>
+    </div>
+    <div class="education-card">
+      <h3>Passed HSC</h3>
+      <p>Chattogram Govt. Women College</p>
+      <p>CGPA: 5.0 / 5.0</p>
+    </div>
+    <div class="education-card">
+      <h3>Passed SSC</h3>
+      <p>Dr. Khastagir Govt. Girl's High School</p>
+      <p>CGPA: 5.0 / 5.0</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="fade">
+  <div class="container">
+    <h2>Projects</h2>
+    <div class="projects">
+
+      <!-- Project 1 -->
+      <div class="card">
+        <img src="emoji1.png" alt="Portfolio Screenshot">
+        <h3>Portfolio Website</h3>
+        <p>My personal responsive portfolio built with HTML, CSS & JS.</p>
+        <div class="btn-container">
+          <a class="btn-outline" href="https://github.com/raisaabida/portfolio" target="_blank">GitHub</a>
+          <a class="btn" href="https://krishilink-frontend.netlify.app" target="_blank">Live Demo</a>
+          <a class="btn btn-outline" href="project1-details.html" target="_blank">View More</a>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="card">
+        <img src="emoji2.png" alt="Task Manager Screenshot">
+        <h3>Task Manager</h3>
+        <p>A productivity web app to track tasks using JavaScript & LocalStorage.</p>
+        <div class="btn-container">
+          <a class="btn-outline" href="https://github.com/raisaabida/task-manager" target="_blank">GitHub</a>
+          <a class="btn" href="https://raisa-styledecor.netlify.app" target="_blank">Live Demo</a>
+          <a class="btn btn-outline" href="project2-details.html" target="_blank">View More</a>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="card">
+        <img src="emoji3.png" alt="E-Commerce UI Screenshot">
+        <h3>E-Commerce UI</h3>
+        <p>Modern shopping interface built with React & Tailwind CSS.</p>
+        <div class="btn-container">
+          <a class="btn-outline" href="https://github.com/raisaabida/ecommerce-ui" target="_blank">GitHub</a>
+          <a class="btn" href="https://hurt-apple1234.surge.sh" target="_blank">Live Demo</a>
+          <a class="btn btn-outline" href="project3-details.html" target="_blank">View More</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="fade">
+  <div class="container contact">
+    <div class="card">
+      <h2>Contact Info</h2>
+      <p>Email: raisaabida999@gmail.com</p>
+      <p>Phone Number: 01990949262</p>
+      <p>WhatsApp Number: 01990949262</p>
+    </div>
+    <div class="card">
+      <h2>Write Your Project</h2>
+      <input placeholder="Your Name">
+      <input placeholder="Email">
+      <textarea rows="4" placeholder="Project details"></textarea>
+      <a class="btn" href="#">Send Message</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Abida Raisa</footer>
+
+<script>
+// Fade-in animation
+const items=document.querySelectorAll('.fade');
+const obs=new IntersectionObserver(e=>{ e.forEach(i=>i.isIntersecting && i.target.classList.add('show')); },{threshold:.2});
+items.forEach(i=>obs.observe(i));
+
+// Active navbar button highlighting
+const sections = document.querySelectorAll("section");
+const navBtns = document.querySelectorAll(".nav-btn");
+window.addEventListener("scroll", () => {
+  let current = "";
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 150;
+    if(scrollY >= sectionTop) current = section.getAttribute("id");
+  });
+  navBtns.forEach(btn => {
+    btn.classList.remove("active");
+    if(btn.getAttribute("href") === `#${current}`) btn.classList.add("active");
+  });
+});
+
+// Animate skill bars
+const skillBars = document.querySelectorAll('.skill-bar-inner');
+window.addEventListener('scroll', () => {
+  skillBars.forEach(bar => {
+    const barTop = bar.getBoundingClientRect().top;
+    const windowHeight = window.innerHeight;
+    if(barTop < windowHeight - 50){
+      bar.style.width = bar.getAttribute('data-width');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
